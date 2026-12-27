@@ -1,0 +1,1 @@
+Place your own or properly licensed UTF-8 .txt training material in this folder. Do not commit private or copyrighted material without permission.
