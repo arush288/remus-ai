@@ -1,0 +1,24 @@
+# Approximate 3-billion-parameter architecture target.
+# This is a design specification only. It is NOT trained and will not fit
+# the current 8 GB RAM laptop. Do not launch training with this config locally.
+seed: 42
+device: cuda
+data:
+  block_size: 2048
+  batch_size: 1
+  train_split: 0.99
+model:
+  n_layer: 37
+  n_head: 32
+  n_embd: 2560
+  dropout: 0.0
+training:
+  max_steps: 100000
+  eval_interval: 500
+  eval_batches: 20
+  learning_rate: 0.0001
+  min_learning_rate: 0.00001
+  warmup_steps: 2000
+  weight_decay: 0.1
+  grad_clip: 1.0
+  save_dir: checkpoints-3b
