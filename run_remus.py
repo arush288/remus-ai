@@ -6,6 +6,19 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent
 PY = ROOT / ".venv" / "Scripts" / "python.exe"
 WHEELHOUSE = ROOT / ".packages" / "wheels"
+SETTINGS = ROOT / "settings.json"
+
+
+def fast_download_enabled():
+    """Fast mode can be switched off in settings.json."""
+    import json
+    if not SETTINGS.exists():
+        return True
+    try:
+        return bool(json.loads(SETTINGS.read_text(encoding="utf-8")).get("fast_download", True))
+    except (OSError, ValueError):
+        print("[REMUS] Could not read settings.json; using fast download defaults.")
+        return True
 
 
 def run(args):
@@ -30,7 +43,17 @@ def main():
         if not wheels:
             print("\n[REMUS] Preparing its local package cache (first run only).")
             print("[REMUS] PyTorch is about 124 MB; it will be kept in .packages/wheels.")
-            run(["-m", "pip", "download", "--only-binary=:all:", "--dest", str(WHEELHOUSE), "-r", "requirements.txt"])
+            # pip downloads the large wheel with streaming enabled. Fast mode uses
+            # a longer connection timeout, fewer retries, and visible progress.
+            # Actual throughput still depends on the network and PyPI mirror.
+            download_args = ["-m", "pip", "--disable-pip-version-check", "download", "--only-binary=:all:", "--dest", str(WHEELHOUSE), "--progress-bar", "on"]
+            if fast_download_enabled():
+                print("[REMUS] Fast download mode: ON")
+                download_args += ["--timeout", "45", "--retries", "2"]
+            else:
+                print("[REMUS] Fast download mode: OFF")
+                download_args += ["--timeout", "15", "--retries", "5"]
+            run(download_args + ["-r", "requirements.txt"])
         else:
             print("\n[REMUS] Reusing the downloaded package cache.")
         print("[REMUS] Installing from the local cache; no second download is needed.")
