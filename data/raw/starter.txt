@@ -1,0 +1,16 @@
+REMUS is an experimental language model project built from scratch.
+A language model learns statistical patterns in sequences of tokens.
+During training, the model reads a sequence and predicts the next token.
+The training process compares predictions with the correct next token.
+The difference is measured with cross entropy loss.
+An optimizer adjusts the model parameters to reduce the loss.
+A transformer uses attention to combine information from earlier tokens.
+Causal attention prevents a token from looking at future tokens.
+A tokenizer converts text into a sequence of integer token identifiers.
+A dataset should be clean, diverse, documented, and legally usable.
+A small demonstration model is useful for testing software.
+A small demonstration model is not a capable general purpose assistant.
+Training a large model requires large datasets, powerful accelerators, and careful evaluation.
+REMUS should report clearly what it can and cannot do.
+Local software should ask before making important changes to a computer.
+Users should review commands before running them.
