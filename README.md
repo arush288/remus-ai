@@ -46,3 +46,8 @@ This is a simple from-scratch next-token training loop, not instant learning or 
 2. Add evaluation on a held-out set to check whether learning actually helps.
 3. Add a permission-based local workspace agent with explicit approval for file edits and commands.
 4. Scale model size only when suitable accelerator hardware and a large, licensed corpus are available.
+
+
+## Download settings
+
+`settings.json` controls first-run package downloading. Set `fast_download` to `true` for visible pip progress and a longer connection timeout with fewer retries, or `false` for more patient retries on unstable connections. This does not increase your internet connection speed; PyTorch is still one large package and the actual rate depends on your network and package mirror. Once downloaded, the wheel is reused from `.packages/wheels/`.
