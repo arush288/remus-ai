@@ -1,9 +1,11 @@
 """One-click Windows bootstrap. No pretrained model or hosted AI API."""
 import subprocess
+import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 PY = ROOT / ".venv" / "Scripts" / "python.exe"
+WHEELHOUSE = ROOT / ".packages" / "wheels"
 
 
 def run(args):
@@ -23,8 +25,16 @@ def main():
         stderr=subprocess.DEVNULL,
     )
     if check.returncode != 0:
-        print("\n[REMUS] Installing only missing runtime dependencies...")
-        run(["-m", "pip", "install", "-r", "requirements.txt"])
+        WHEELHOUSE.mkdir(parents=True, exist_ok=True)
+        wheels = list(WHEELHOUSE.glob("*.whl"))
+        if not wheels:
+            print("\n[REMUS] Preparing its local package cache (first run only).")
+            print("[REMUS] PyTorch is about 124 MB; it will be kept in .packages/wheels.")
+            run(["-m", "pip", "download", "--only-binary=:all:", "--dest", str(WHEELHOUSE), "-r", "requirements.txt"])
+        else:
+            print("\n[REMUS] Reusing the downloaded package cache.")
+        print("[REMUS] Installing from the local cache; no second download is needed.")
+        run(["-m", "pip", "install", "--no-index", "--find-links", str(WHEELHOUSE), "-r", "requirements.txt"])
     else:
         print("[REMUS] Runtime dependencies already installed; skipping downloads.")
 
