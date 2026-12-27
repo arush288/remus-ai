@@ -1,4 +1,5 @@
 """One-click Windows bootstrap. No pretrained model or hosted AI API."""
+import os
 import subprocess
 import sys
 from pathlib import Path
@@ -22,7 +23,12 @@ def fast_download_enabled():
 
 
 def run(args):
-    subprocess.check_call([str(PY), *args], cwd=ROOT)
+    # Make the repository package importable even when a file inside scripts/
+    # is executed directly (Python otherwise puts scripts/ first on sys.path).
+    env = os.environ.copy()
+    existing = env.get("PYTHONPATH")
+    env["PYTHONPATH"] = str(ROOT) + (os.pathsep + existing if existing else "")
+    subprocess.check_call([str(PY), *args], cwd=ROOT, env=env)
 
 
 def main():
@@ -41,7 +47,7 @@ def main():
         WHEELHOUSE.mkdir(parents=True, exist_ok=True)
         wheels = list(WHEELHOUSE.glob("*.whl"))
         if not wheels:
-            print("\n[REMUS] Preparing its local package cache (first run only).")
+            print("\\n[REMUS] Preparing its local package cache (first run only).")
             print("[REMUS] PyTorch is about 124 MB; it will be kept in .packages/wheels.")
             # pip downloads the large wheel with streaming enabled. Fast mode uses
             # a longer connection timeout, fewer retries, and visible progress.
@@ -55,7 +61,7 @@ def main():
                 download_args += ["--timeout", "15", "--retries", "5"]
             run(download_args + ["-r", "requirements.txt"])
         else:
-            print("\n[REMUS] Reusing the downloaded package cache.")
+            print("\\n[REMUS] Reusing the downloaded package cache.")
         print("[REMUS] Installing from the local cache; no second download is needed.")
         run(["-m", "pip", "install", "--no-index", "--find-links", str(WHEELHOUSE), "-r", "requirements.txt"])
     else:
@@ -65,7 +71,7 @@ def main():
     tokenizer = ROOT / "artifacts" / "tokenizer.json"
     corpus = ROOT / "data" / "train.txt"
     if not checkpoint.exists() or not tokenizer.exists():
-        print("\n[REMUS] No trained local checkpoint found.")
+        print("\\n[REMUS] No trained local checkpoint found.")
         print("[REMUS] Preparing a tiny from-scratch demonstration model.")
         print("[REMUS] This is a learning demo, not a capable general assistant.")
         run(["scripts/prepare_data.py"])
@@ -77,7 +83,7 @@ def main():
         ])
         run(["scripts/train.py", "--config", "configs/tiny.yaml", "--data", "data/train.txt"])
 
-    print("\n[REMUS] Starting local text generation. Type /exit to close.")
+    print("\\n[REMUS] Starting local text generation. Type /exit to close.")
     run(["scripts/chat.py"])
 
 
@@ -85,5 +91,9 @@ if __name__ == "__main__":
     try:
         main()
     except subprocess.CalledProcessError as e:
-        print(f"\n[REMUS] A setup or training command failed (exit {e.returncode}).")
-        raise
+        print(f"\\n[REMUS] A setup or training command failed (exit {e.returncode}).")
+        print("[REMUS] Fix the message immediately above, then run RUN_REMUS.bat again.")
+        input("Press Enter to close...")
+    except Exception as e:
+        print(f"\\n[REMUS] Startup error: {e}")
+        input("Press Enter to close...")
