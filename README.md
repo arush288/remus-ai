@@ -1,20 +1,30 @@
 # REMUS AI
 
-An independent language-model research project built from scratch: custom byte-level BPE tokenizer, randomly initialized decoder-only Transformer, training loop, checkpoints, and local generation. No pretrained weights and no hosted AI APIs.
+REMUS is an independent language-model research project. It uses a custom byte-level BPE tokenizer and a randomly initialized decoder-only Transformer. It does not load pretrained model weights or call external AI APIs.
 
-> The first model is a tiny research baseline, not a GPT-class assistant. An 8 GB RAM laptop can run tests and small CPU experiments; serious large-scale training requires substantial GPU compute and a large, legally sourced corpus.
+## One-click start (Windows)
 
-## Windows setup
+1. Download or clone this repository.
+2. Double-click **RUN_REMUS.bat**.
+3. On the first launch, REMUS creates its own Python environment and installs its runtime automatically. It then trains a tiny demonstration model from the included starter text and opens the local chat.
+
+Python 3.10+ must be installed and available through the Windows `py` launcher. Internet access is needed only for the first-time runtime installation. Later launches reuse the environment and checkpoint.
+
+## Important hardware and training facts
+
+- The included tiny model is only a software demonstration. Its first-run training does not create a capable general assistant.
+- The `configs/3b.yaml` file describes an approximately 3B-parameter architecture target. It is a specification, **not trained weights**. Do not run it on an 8 GB RAM laptop.
+- A 3B model cannot realistically be trained on a Ryzen 5 / Vega 8 / 8 GB RAM laptop. Training at that scale needs high-memory accelerators, substantial storage, and a large legally sourced dataset.
+- REMUS has not been trained to GPT/Claude/Codex capability. The current release does not yet implement general-purpose laptop control.
+
+## Manual developer commands
+
+The one-click launcher handles environment setup. For development, its equivalent commands are:
 ```powershell
-py -m venv .venv
-.\.venv\Scripts\Activate.ps1
-pip install -r requirements.txt
+python scripts/prepare_data.py
+python scripts/train_tokenizer.py --input data/train.txt
+python scripts/train.py
+python scripts/chat.py
 ```
-Add licensed UTF-8 .txt files to `data/raw/`, then:
-```powershell
-python scripts\prepare_data.py
-python scripts\train_tokenizer.py --input data\train.txt --output artifacts\tokenizer.json --vocab-size 2000
-python scripts\train.py
-python scripts\chat.py
-```
-PyTorch is used as a tensor/autograd framework, not as a pretrained model. Run tests with `python -m pytest`.
+
+Add your own or properly licensed UTF-8 text files to `data/raw/`. Run tests with `python -m pytest`.
