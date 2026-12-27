@@ -8,7 +8,7 @@ REMUS is an independent language-model research project. It uses a custom byte-l
 2. Double-click **RUN_REMUS.bat**.
 3. On the first launch, REMUS creates its own Python environment and installs its runtime automatically. It then trains a tiny demonstration model from the included starter text and opens the local chat.
 
-Python 3.10+ must be installed and available through the Windows `py` launcher. Internet access is needed only for the first-time runtime installation. Later launches reuse the environment and checkpoint.
+Python 3.14 x64 is supported by the pinned PyTorch runtime. Python must be available through the Windows `py` launcher. The first launch downloads PyTorch (about 124 MB) and its small dependencies into `.packages/wheels/`, then installs from that local cache. Later launches reuse the cache and environment; the wheel is not downloaded again. The cache is intentionally excluded from Git.
 
 ## Important hardware and training facts
 
