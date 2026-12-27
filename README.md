@@ -28,3 +28,21 @@ python scripts/chat.py
 ```
 
 Add your own or properly licensed UTF-8 text files to `data/raw/`. Run tests with `python -m pytest`.
+
+
+## Approved conversation learning
+
+REMUS cannot access ChatGPT's private model weights, hidden reasoning, or your account history. It also does not send your chats to an external AI service. To transfer useful examples, add only text you have permission to use to `data/raw/`, or use the local chat commands:
+
+- `/teach` asks you for a sample question and the ideal answer. Only this explicitly approved example is saved.
+- `/train` rebuilds the small model and tokenizer using local text plus approved examples. You must confirm before the existing tiny checkpoint is replaced.
+- Normal conversations are not automatically recorded. This avoids silently collecting private information or training on incorrect model outputs.
+
+This is a simple from-scratch next-token training loop, not instant learning or a ChatGPT connection. Re-training starts a new tiny model from random initialization; it is not incremental fine-tuning yet, and the tiny demo can still produce poor answers. Keep a backup of any checkpoint you want to preserve. The 3B config remains a research target, not a laptop training option.
+
+## Next engineering stages
+
+1. Add checkpoint-resume training so new data can improve an existing model rather than restarting it.
+2. Add evaluation on a held-out set to check whether learning actually helps.
+3. Add a permission-based local workspace agent with explicit approval for file edits and commands.
+4. Scale model size only when suitable accelerator hardware and a large, licensed corpus are available.
