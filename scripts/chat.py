@@ -1,5 +1,6 @@
 """Local REMUS terminal chat with a clean UI and explicit learning."""
 import argparse
+import ctypes
 import os
 import subprocess
 import sys
@@ -20,8 +21,24 @@ GREEN = "\033[92m"
 YELLOW = "\033[93m"
 BOLD = "\033[1m"
 
+def enable_terminal_colors():
+    """Enable ANSI escape processing in modern Windows terminals."""
+    if os.name != "nt":
+        return bool(getattr(sys.stdout, "isatty", lambda: False)())
+    try:
+        kernel32 = ctypes.windll.kernel32
+        handle = kernel32.GetStdHandle(-11)  # STD_OUTPUT_HANDLE
+        mode = ctypes.c_uint()
+        if not kernel32.GetConsoleMode(handle, ctypes.byref(mode)):
+            return False
+        return bool(kernel32.SetConsoleMode(handle, mode.value | 0x0004))
+    except (AttributeError, OSError):
+        return False
+
+COLOR_ENABLED = enable_terminal_colors()
+
 def paint(code, value):
-    return f"{code}{value}{RESET}" if sys.stdout.isatty() else str(value)
+    return f"{code}{value}{RESET}" if COLOR_ENABLED else str(value)
 
 def run_script(*args):
     env = os.environ.copy()
@@ -70,6 +87,7 @@ if not INDEX_PATH.exists():
 
 banner()
 print(paint(GREEN, f"  READY  |  device: {dev}"))
+print(paint(YELLOW, "  EXPERIMENTAL: this tiny from-scratch model may produce incoherent text."))
 print(paint(DIM, "  Type a message, or /help for commands."))
 print()
 
