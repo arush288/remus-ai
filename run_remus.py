@@ -28,7 +28,20 @@ def run(args):
     env = os.environ.copy()
     existing = env.get("PYTHONPATH")
     env["PYTHONPATH"] = str(ROOT) + (os.pathsep + existing if existing else "")
-    subprocess.check_call([str(PY), *args], cwd=ROOT, env=env)
+    # Execute project scripts through a bootstrap that explicitly adds the
+    # repository root to sys.path before the target script imports remus.
+    # This also works on Windows when a downloaded ZIP is launched directly.
+    if args and args[0].endswith(".py") and not args[0].startswith("-"):
+        script = (ROOT / args[0]).resolve()
+        bootstrap = (
+            "import runpy,sys; "
+            "sys.path.insert(0, " + repr(str(ROOT)) + "); "
+            "sys.argv = " + repr(args) + "; "
+            "runpy.run_path(" + repr(str(script)) + ", run_name='__main__')"
+        )
+        subprocess.check_call([str(PY), "-c", bootstrap], cwd=ROOT, env=env)
+    else:
+        subprocess.check_call([str(PY), *args], cwd=ROOT, env=env)
 
 
 def main():
