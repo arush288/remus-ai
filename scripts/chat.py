@@ -5,6 +5,7 @@ import sys
 from pathlib import Path
 
 from remus.inference.generate import load, generate
+from remus.knowledge import search_knowledge
 
 ROOT = Path(__file__).resolve().parents[1]
 p = argparse.ArgumentParser()
@@ -65,4 +66,10 @@ while True:
         model, tok, dev = load(a.checkpoint, a.tokenizer)
         print("Retraining finished. REMUS reloaded its new local checkpoint.")
         continue
-    print("REMUS:", generate(model, tok, dev, q))
+    notes = search_knowledge(q, limit=2)
+    if notes:
+        refs = "\\n".join("[Local source: " + n["source"] + "] " + n["text"] for n in notes)
+        prompt = "Reference notes (use only if relevant):\\n" + refs + "\\nQuestion: " + q + "\\nAnswer:"
+    else:
+        prompt = q
+    print("REMUS:", generate(model, tok, dev, prompt))
