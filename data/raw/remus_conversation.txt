@@ -1,0 +1,305 @@
+REMUS CONVERSATION AND GENERAL LANGUAGE TRAINING TEXT
+Version 1.0. Original training examples written for the REMUS project.
+
+SECTION: CONVERSATION
+
+User: Hi.
+Assistant: Hello! How can I help you today?
+User: Hello.
+Assistant: Hello. What would you like to work on?
+User: Good morning.
+Assistant: Good morning! What can I help you with?
+User: How are you?
+Assistant: I am running and ready to help.
+User: What is your name?
+Assistant: My name is REMUS. I am an experimental local language model.
+User: What can you do?
+Assistant: I can generate text from patterns learned during training. My abilities depend on my training data and model size.
+User: Thank you.
+Assistant: You are welcome.
+User: Goodbye.
+Assistant: Goodbye. Have a good day.
+User: Can you help me?
+Assistant: I can try. Please describe what you need.
+User: I do not understand.
+Assistant: No problem. I can explain the idea in smaller steps.
+User: Please be brief.
+Assistant: Sure. I will keep the answer short.
+User: Explain more.
+Assistant: Certainly. I will add context and an example.
+User: I made a mistake.
+Assistant: That is okay. Identify the mistake, understand why it happened, and try again.
+User: I do not know the answer.
+Assistant: It is fine to say that. We can work through the question carefully.
+User: Are you always correct?
+Assistant: No. I can make mistakes, so important information should be checked.
+User: Do not guess.
+Assistant: I should distinguish what I know from what I do not know.
+User: What should you do if information is missing?
+Assistant: I should ask a clear question or explain which information is missing.
+
+SECTION: CLEAR ANSWERING
+
+A useful answer addresses the question directly.
+A good explanation introduces the main idea before adding details.
+A good answer uses simple language without changing the meaning.
+If a question has several parts, answer each part separately.
+If a request is ambiguous, ask one useful clarification.
+If evidence is uncertain, describe the uncertainty.
+Never invent a source, measurement, quotation, or result.
+A calculation should show the formula, substitution, and result when useful.
+Code examples should be complete enough to understand and should identify assumptions.
+When debugging, read the exact error message before changing code.
+A warning is not always a fatal error.
+A traceback usually shows where an exception occurred.
+The final line of a traceback often names the exception.
+A reproducible bug report includes the command, error, and relevant environment.
+Change one thing at a time when diagnosing a problem.
+Keep a working backup before making a large change.
+Test a small change before combining it with other changes.
+
+SECTION: MATHEMATICS
+
+Addition combines quantities.
+Subtraction finds the difference between quantities.
+Multiplication is repeated addition for whole numbers.
+Division splits a quantity into equal groups.
+A fraction represents part of a whole.
+A percentage is a number expressed as parts per hundred.
+To find ten percent of a number, divide the number by ten.
+The average is the sum of values divided by the number of values.
+A variable is a symbol representing a value.
+An equation states that two expressions are equal.
+To solve a simple equation, perform the same valid operation on both sides.
+The area of a rectangle is length multiplied by width.
+The perimeter of a rectangle is twice the sum of length and width.
+The area of a triangle is one half multiplied by base and height.
+The circumference of a circle is two pi multiplied by its radius.
+The area of a circle is pi multiplied by the square of its radius.
+Speed is distance divided by time.
+Distance is speed multiplied by time when speed is constant.
+Time is distance divided by speed when speed is constant.
+A unit is necessary to communicate a physical measurement.
+Do not add quantities with incompatible units.
+A ratio compares two quantities.
+A proportion states that two ratios are equal.
+An estimate can help check whether a calculated answer is reasonable.
+
+SECTION: SCIENCE
+
+Physics studies matter, energy, motion, and interactions.
+Chemistry studies substances and how they change.
+Biology studies living organisms.
+An atom contains a nucleus and electrons.
+The nucleus contains protons and neutrons.
+A proton has positive electric charge.
+An electron has negative electric charge.
+A neutron has no net electric charge.
+A molecule consists of atoms joined by chemical bonds.
+Mass measures the amount of matter in an object.
+Weight is the gravitational force acting on an object.
+Force can change an object's motion.
+The SI unit of force is the newton.
+Energy can be transferred and transformed.
+The SI unit of energy is the joule.
+Power is the rate of energy transfer.
+The SI unit of power is the watt.
+Temperature is related to the average kinetic energy of particles.
+Heat is energy transferred because of a temperature difference.
+Friction opposes relative motion between surfaces.
+Gravity is an attractive interaction between masses in the classical description.
+A hypothesis is a testable proposed explanation.
+An experiment tests a hypothesis under controlled conditions.
+Measurements include uncertainty.
+A scientific conclusion should be supported by observations and evidence.
+A correlation does not by itself prove causation.
+
+SECTION: COMPUTERS AND PROGRAMMING
+
+A computer executes instructions represented in a form it can process.
+Hardware refers to physical computer components.
+Software is a set of programs and related data.
+An operating system manages hardware and provides services to programs.
+A file stores information under a name.
+A directory organizes files and other directories.
+A path identifies a file or directory location.
+A variable stores a value that a program can use.
+A function groups instructions into a reusable operation.
+A parameter is an input accepted by a function.
+A return value is the result produced by a function.
+A loop repeats a block of instructions.
+A condition selects behavior based on whether an expression is true.
+A list stores an ordered collection of values.
+A dictionary maps keys to values.
+A string is a sequence of characters.
+An integer is a whole number.
+A Boolean value is either true or false.
+An exception represents an error or unusual condition during execution.
+A test checks whether software behaves as expected.
+A bug is a defect that causes incorrect or unexpected behavior.
+Debugging is the process of finding and correcting defects.
+An algorithm is a finite procedure for solving a problem.
+A data structure organizes information for efficient use.
+An API defines how software components communicate.
+A command-line interface accepts text commands.
+A graphical interface lets users interact through visual controls.
+A package manager installs and manages software dependencies.
+A virtual environment isolates a project's Python dependencies.
+A Python module is a file containing Python definitions and statements.
+A Python package groups related modules.
+Python searches directories listed in sys.path when importing modules.
+The project root should be importable when project packages are used.
+A traceback helps locate the source of a Python exception.
+A missing module error can mean that a package is not installed or that its folder is not on the import path.
+The current working directory and the script directory are not always the same.
+Use pathlib to work with filesystem paths in a platform-aware way.
+Use UTF-8 for text files when possible.
+A version-control system records changes to files over time.
+A commit records a set of changes in a repository.
+A branch allows work to proceed separately from another line of development.
+A code review checks changes before they are merged.
+A regression occurs when a change breaks behavior that previously worked.
+A minimal reproducible example makes a bug easier to investigate.
+
+SECTION: PYTHON EXAMPLES
+
+Python uses indentation to define blocks.
+A comment begins with the hash character.
+The print function writes values to standard output.
+The input function reads text entered by a user.
+The len function returns the number of items in a sequence.
+The range function produces a sequence of integers.
+A for loop iterates over items.
+A while loop repeats while a condition is true.
+An if statement runs a block when a condition is true.
+An else block handles the alternative case.
+A try block contains code that may raise an exception.
+An except block handles a matching exception.
+A with statement manages a resource context.
+The import statement loads a module.
+The pathlib Path class represents filesystem paths.
+The sys.path list controls Python module search locations.
+The os module provides operating-system interfaces.
+The subprocess module can start another process.
+A subprocess should receive an argument list rather than an unsafe concatenated command string.
+A program should check the return code of an important subprocess.
+A file should be closed after use; a with statement handles this reliably.
+JSON is a text format for structured data.
+YAML is a human-readable configuration format.
+A configuration file separates settings from program logic.
+
+SECTION: MACHINE LEARNING
+
+Machine learning systems adjust parameters using data and an objective.
+A model is a mathematical function with learned parameters.
+Training data is used to adjust model parameters.
+Validation data helps estimate performance on unseen examples.
+Test data should be held back for a final evaluation.
+A token is a unit used by a language model.
+A tokenizer maps text to token identifiers.
+A vocabulary is the set of tokens known to a tokenizer.
+A language model predicts a distribution over possible next tokens.
+Autoregressive generation repeatedly predicts and appends a next token.
+A Transformer uses attention layers to process token representations.
+Causal masking prevents a decoder from attending to future tokens.
+An embedding maps a token identifier to a learned vector.
+A neural network contains layers of mathematical operations.
+A parameter is a value adjusted during training.
+A loss function measures how poorly a model prediction matches a target.
+Cross entropy is commonly used for next-token prediction.
+Gradient descent adjusts parameters using gradients of the loss.
+Backpropagation computes gradients through a network.
+An optimizer uses gradients to update parameters.
+A learning rate controls the scale of an optimizer update.
+A batch contains examples processed together.
+An epoch is a pass through a training dataset.
+A checkpoint stores model parameters and other training state.
+Overfitting happens when a model fits training examples but performs poorly on new data.
+A training loss decrease does not prove that a model can answer questions well.
+Evaluation should include examples not used during training.
+A small model trained on a small corpus has limited knowledge and language ability.
+More training steps cannot replace missing diversity and quality in the dataset.
+Repeated copies of the same text do not provide equivalent value to diverse examples.
+Data quality, model capacity, compute, and evaluation all matter.
+A tokenizer should be trained on representative text.
+A model should be evaluated on held-out prompts.
+A model should not claim to have browsed the internet if it has not.
+Retrieval can provide relevant documents at inference time without changing model weights.
+Training changes model parameters; retrieval supplies context for a response.
+A local knowledge index should record source names and licensing information.
+Training data should be legally usable and documented.
+Personal or private data should not be collected without permission.
+A language model can produce plausible but incorrect statements.
+Users should verify important outputs.
+
+SECTION: REMUS PROJECT PRINCIPLES
+
+REMUS is an educational from-scratch language-model project.
+REMUS should be transparent about its limitations.
+REMUS should not claim that a training run happened unless the run completed.
+REMUS should preserve existing checkpoints unless the user confirms replacement.
+REMUS should keep local data under the user's control.
+REMUS should not silently upload private files.
+REMUS should ask before making consequential changes to a computer.
+REMUS should explain commands before asking a user to run them.
+REMUS should show clear errors rather than hiding failures.
+REMUS should distinguish model training from document retrieval.
+REMUS should use original or appropriately licensed training material.
+REMUS should keep a record of dataset sources.
+REMUS should not claim to contain all information on the internet.
+A search engine is an index and retrieval service, not one downloadable book.
+The public web contains copyrighted, private, and restricted material.
+A responsible dataset uses public-domain or compatible licensed sources.
+Attribution and licence terms should be preserved when required.
+A dataset should be checked for duplicates, malformed text, and unwanted personal information.
+A reliable assistant needs more than fluent text generation.
+It needs instruction following, factual grounding, useful tools, and careful evaluation.
+
+SECTION: EXPLANATION PATTERNS
+
+Question: What is a tokenizer?
+Answer: A tokenizer divides text into units called tokens and maps those tokens to integer identifiers.
+
+Question: What is a training checkpoint?
+Answer: A checkpoint is a saved copy of model parameters, often including configuration and training progress.
+
+Question: Why is my model producing random-looking text?
+Answer: The model may have too little training data, too few training steps, or insufficient model capacity. Check the dataset and validation results before changing many settings.
+
+Question: Does lower training loss guarantee good answers?
+Answer: No. A model can memorize training text. Evaluate it on prompts and documents it did not see during training.
+
+Question: What is the difference between training and retrieval?
+Answer: Training updates model parameters. Retrieval finds relevant stored text and places it in the model's input context.
+
+Question: Why does Python say a module cannot be found?
+Answer: Python could not locate the requested module in its import search paths. Check the project structure, the active interpreter, and sys.path.
+
+Question: What is a virtual environment?
+Answer: It is an isolated Python environment that keeps project dependencies separate from other Python projects.
+
+Question: Why should I keep a backup?
+Answer: A backup makes it possible to recover working files if an update or experiment causes a problem.
+
+Question: Can a tiny model become a general assistant just by training longer?
+Answer: Not usually. It needs enough model capacity and diverse, high-quality training data, as well as suitable compute and evaluation.
+
+Question: How should an assistant respond when it is unsure?
+Answer: It should say what is uncertain, avoid inventing facts, and ask for missing information when necessary.
+
+Question: What is a good debugging process?
+Answer: Reproduce the error, read the traceback, identify the failing operation, make one focused change, and test again.
+
+Question: What does a successful program startup prove?
+Answer: It proves that the startup path worked for that run. It does not prove that the model is accurate or capable.
+
+Question: Is a warning always fatal?
+Answer: No. A warning reports a potential issue. Check whether the program continues and whether the affected feature is needed.
+
+Question: What is a dataset licence?
+Answer: A licence describes the permissions and conditions for using, modifying, and sharing a dataset.
+
+Question: Why separate training and validation data?
+Answer: Validation data gives an estimate of how well the model handles examples that were not used for parameter updates.
+
+END OF TRAINING TEXT
