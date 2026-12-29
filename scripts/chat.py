@@ -168,8 +168,3 @@ while True:
     print(paint(YELLOW, "REMUS > I don't have a reliable local note for that yet. Use /teach to add an approved example, then /index. The tiny neural model is experimental; /generate shows its raw output.\\n"))
     continue
 
-    try:
-        answer = generate(model, tok, dev, prompt)
-        print(paint(PURPLE + BOLD, "REMUS > ") + answer + "\n")
-    except Exception as exc:
-        print(paint(YELLOW, f"[error] Generation failed: {exc}"))
