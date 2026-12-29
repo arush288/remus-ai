@@ -1,8 +1,9 @@
 seed: 42
-device: auto
+device: cpu
+safe_cpu: true
 data:
   block_size: 64
-  batch_size: 2
+  batch_size: 1
   train_split: 0.9
 model:
   n_layer: 2
@@ -10,13 +11,13 @@ model:
   n_embd: 64
   dropout: 0.1
 training:
-  # A longer CPU-friendly run over the expanded starter corpus.
-  max_steps: 1200
-  eval_interval: 100
-  eval_batches: 5
-  learning_rate: 0.0003
-  min_learning_rate: 0.00003
-  warmup_steps: 50
+  # Small bounded runs; run /train again to continue from the saved checkpoint.
+  max_steps: 400
+  eval_interval: 50
+  eval_batches: 2
+  learning_rate: 0.0002
+  min_learning_rate: 0.00002
+  warmup_steps: 40
   weight_decay: 0.1
   grad_clip: 1.0
   save_dir: checkpoints
