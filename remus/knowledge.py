@@ -3,7 +3,11 @@ from pathlib import Path
 import re, json
 
 ROOT = Path(__file__).resolve().parents[1]
-KNOWLEDGE_DIRS = (ROOT / "data" / "knowledge", ROOT / "data" / "raw")
+KNOWLEDGE_DIRS = (
+    ROOT / "data" / "knowledge",
+    ROOT / "data" / "raw",
+    ROOT / "data" / "extracted_pdf",
+)
 INDEX_PATH = ROOT / "artifacts" / "knowledge_index.jsonl"
 
 def tokens(text):
@@ -22,7 +26,6 @@ def rebuild_index():
             except (UnicodeError, OSError):
                 continue
             words = raw.split()
-            # Overlapping windows preserve useful context without making huge prompts.
             for start in range(0, len(words), 120):
                 chunk = " ".join(words[start:start + 160]).strip()
                 if len(chunk) < 60:
@@ -63,7 +66,6 @@ def search_qa(query, limit=1):
                     answer = stripped[2:].strip()
                     q_terms = set(tokens(question)) - stop
                     overlap = len(query_terms & q_terms)
-                    # Score by coverage of the user's meaningful terms and the stored question.
                     score = overlap / max(1, len(query_terms | q_terms))
                     coverage = overlap / max(1, len(query_terms))
                     if overlap and (score >= 0.20 or coverage >= 0.60):
@@ -73,7 +75,6 @@ def search_qa(query, limit=1):
     if not matches:
         return []
     best = matches[0]
-    # Avoid confidently returning an unrelated answer for a weak lexical match.
     if best[0] < 0.65:
         return []
     return [{"answer": best[1], "question": best[2], "source": best[3]}]
