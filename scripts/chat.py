@@ -78,12 +78,11 @@ except Exception as exc:
     print(paint(YELLOW, f"[startup] Could not load model: {exc}"))
     raise
 
-if not INDEX_PATH.exists():
-    try:
-        count = rebuild_index()
-        print(paint(DIM, f"[knowledge] Created local index ({count} chunks)."))
-    except Exception as exc:
-        print(paint(YELLOW, f"[knowledge] Index unavailable: {exc}"))
+try:
+    count = rebuild_index()
+    print(paint(DIM, f"[knowledge] Indexed {count} local text chunks."))
+except Exception as exc:
+    print(paint(YELLOW, f"[knowledge] Index unavailable: {exc}"))
 
 banner()
 print(paint(GREEN, f"  READY  |  device: {dev}"))
@@ -112,6 +111,15 @@ while True:
         else:
             print(paint(YELLOW, "[knowledge] No index yet. Add .txt/.md files under data/knowledge and use /index."))
         continue
+    if q == "/generate":
+        prompt = input("Prompt for experimental model: ").strip()
+        if prompt:
+            try:
+                answer = generate(model, tok, dev, prompt)
+                print(paint(PURPLE + BOLD, "RAW MODEL > ") + answer + "\\n")
+            except Exception as exc:
+                print(paint(YELLOW, f"[error] Generation failed: {exc}"))
+        continue
     if q == "/index":
         try:
             count = rebuild_index()
@@ -124,7 +132,8 @@ while True:
         answer = input("Your ideal answer: ").strip()
         if question and answer:
             run_script("scripts/add_knowledge.py", "--question", question, "--answer", answer)
-            print(paint(GREEN, "[saved] Approved example added to the local learning queue."))
+            count = rebuild_index()
+            print(paint(GREEN, f"[saved] Example stored and local index refreshed ({count} chunks)."))
         else:
             print(paint(YELLOW, "[skipped] Both fields are required."))
         continue
@@ -140,12 +149,25 @@ while True:
         print(paint(GREEN, "[done] New local checkpoint loaded."))
         continue
 
+    lowered = q.lower().strip(" .!?")
+    if lowered in {"hi", "hello", "hey", "good morning", "good afternoon", "good evening"}:
+        print(paint(PURPLE + BOLD, "REMUS > ") + "Hello! I'm REMUS, your experimental local assistant. What would you like to explore?\\n")
+        continue
+    if lowered in {"thanks", "thank you", "thx"}:
+        print(paint(PURPLE + BOLD, "REMUS > ") + "You're welcome!\\n")
+        continue
+
     notes = search_knowledge(q, limit=2)
-    prompt = q
     if notes:
-        refs = "\n".join("[Local source: " + n["source"] + "] " + n["text"] for n in notes)
-        prompt = "Reference notes (use only if relevant):\n" + refs + "\nQuestion: " + q + "\nAnswer:"
-        print(paint(DIM, f"[knowledge] Retrieved {len(notes)} local note(s)."))
+        print(paint(PURPLE + BOLD, "REMUS LOCAL KNOWLEDGE >"))
+        for note in notes:
+            print(paint(DIM, "[" + note["source"] + "]"))
+            print(note["text"] + "\\n")
+        print(paint(DIM, "Retrieved text is grounded in your local files, not a newly generated answer. Use /generate to inspect raw neural output.\\n"))
+        continue
+    print(paint(YELLOW, "REMUS > I don't have a reliable local note for that yet. Use /teach to add an approved example, then /index. The tiny neural model is experimental; /generate shows its raw output.\\n"))
+    continue
+
     try:
         answer = generate(model, tok, dev, prompt)
         print(paint(PURPLE + BOLD, "REMUS > ") + answer + "\n")
