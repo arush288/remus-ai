@@ -16,6 +16,9 @@ def train(config_path="configs/tiny.yaml", data_path="data/train.txt",
           tokenizer_path="artifacts/tokenizer.json"):
     with open(config_path, encoding="utf8") as handle:
         c = yaml.safe_load(handle)
+    # Refuse research-scale configs before allocating model tensors.
+    if not c.get("training_enabled", True):
+        raise SystemExit("This architecture is a research specification, not a laptop training recipe. Training is disabled for the current 8 GB RAM CPU setup.")
     random.seed(c["seed"])
     torch.manual_seed(c["seed"])
 
