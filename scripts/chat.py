@@ -116,7 +116,7 @@ while True:
         if prompt:
             try:
                 answer = generate(model, tok, dev, prompt)
-                print(paint(PURPLE + BOLD, "RAW MODEL > ") + answer + "\\n")
+                print(paint(PURPLE + BOLD, "RAW MODEL > ") + answer + "\n")
             except Exception as exc:
                 print(paint(YELLOW, f"[error] Generation failed: {exc}"))
         continue
@@ -151,20 +151,29 @@ while True:
 
     lowered = q.lower().strip(" .!?")
     if lowered in {"hi", "hello", "hey", "good morning", "good afternoon", "good evening"}:
-        print(paint(PURPLE + BOLD, "REMUS > ") + "Hello! I'm REMUS, your experimental local assistant. What would you like to explore?\\n")
+        print(paint(PURPLE + BOLD, "REMUS > ") + "Hello! I'm REMUS, your experimental local assistant. What would you like to explore?\n")
         continue
     if lowered in {"thanks", "thank you", "thx"}:
-        print(paint(PURPLE + BOLD, "REMUS > ") + "You're welcome!\\n")
+        print(paint(PURPLE + BOLD, "REMUS > ") + "You're welcome!\n")
         continue
 
+    if lowered in {"what are you doing", "what are u doing", "wyd"}:
+        print(paint(PURPLE + BOLD, "REMUS > ") + "I am running locally, waiting for your message, and searching my local knowledge files when you ask a question. My tiny neural model is still experimental.\n")
+        continue
+    if lowered in {"who are you", "what are you"}:
+        print(paint(PURPLE + BOLD, "REMUS > ") + "I am REMUS, an experimental local assistant built with a small Transformer trained from random initialization, a custom tokenizer, and local document retrieval. I do not yet have the abilities of a large pretrained assistant.\n")
+        continue
+    if lowered in {"what can you do", "what can u do", "help me"}:
+        print(paint(PURPLE + BOLD, "REMUS > ") + "I can search local text files, save approved examples with /teach, rebuild my index with /index, and show experimental model text with /generate. I cannot reliably answer every general question yet.\n")
+        continue
     notes = search_knowledge(q, limit=2)
     if notes:
         print(paint(PURPLE + BOLD, "REMUS LOCAL KNOWLEDGE >"))
         for note in notes:
             print(paint(DIM, "[" + note["source"] + "]"))
-            print(note["text"] + "\\n")
-        print(paint(DIM, "Retrieved text is grounded in your local files, not a newly generated answer. Use /generate to inspect raw neural output.\\n"))
+            print(note["text"] + "\n")
+        print(paint(DIM, "Retrieved text is grounded in your local files, not a newly generated answer. Use /generate to inspect raw neural output.\n"))
         continue
-    print(paint(YELLOW, "REMUS > I don't have a reliable local note for that yet. Use /teach to add an approved example, then /index. The tiny neural model is experimental; /generate shows its raw output.\\n"))
+    print(paint(YELLOW, "REMUS > I don't have a reliable local note for that yet. Use /teach to add an approved example, then /index. The tiny neural model is experimental; /generate shows its raw output.\n"))
     continue
 
