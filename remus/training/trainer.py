@@ -55,12 +55,15 @@ def train(config_path="configs/tiny.yaml", data_path="data/train.txt",
     # Resume only when tokenizer/model dimensions match. Never overwrite the
     # previous checkpoint until its one-time backup has been made.
     start_step = 0
+    resumed = False
+    state = None
     if checkpoint.exists():
         try:
             state = torch.load(checkpoint, map_location="cpu", weights_only=False)
             if state.get("config") == mc.__dict__:
                 model.load_state_dict(state["model"])
                 start_step = int(state.get("step", -1)) + 1
+                resumed = True
                 print(f"[train] Resuming existing REMUS weights from step {start_step}.")
                 if not backup.exists():
                     shutil.copy2(checkpoint, backup)
@@ -73,7 +76,7 @@ def train(config_path="configs/tiny.yaml", data_path="data/train.txt",
         model.parameters(), lr=t["learning_rate"],
         weight_decay=t["weight_decay"]
     )
-    if state.get("optimizer") if "state" in locals() and isinstance(state, dict) else False:
+    if resumed and isinstance(state, dict) and "optimizer" in state:
         try:
             opt.load_state_dict(state["optimizer"])
         except (KeyError, ValueError):
