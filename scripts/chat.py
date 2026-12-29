@@ -145,8 +145,9 @@ while True:
         run_script("scripts/prepare_data.py")
         # Keep the existing tokenizer so checkpoint vocabulary dimensions remain compatible.
         run_script("scripts/train.py", "--config", "configs/tiny.yaml", "--data", "data/train.txt")
+        count = rebuild_index()
         model, tok, dev = load(a.checkpoint, a.tokenizer)
-        print(paint(GREEN, "[done] New local checkpoint loaded."))
+        print(paint(GREEN, f"[done] New local checkpoint loaded; knowledge index refreshed ({count} chunks)."))
         continue
 
     lowered = q.lower().strip(" .!?")
