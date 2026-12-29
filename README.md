@@ -27,7 +27,7 @@ python scripts/train.py
 python scripts/chat.py
 ```
 
-Add your own or properly licensed UTF-8 text files to `data/raw/`. Run tests with `python -m pytest`.
+Add your own or properly licensed UTF-8 `.txt` files and text-based `.pdf` files to `data/raw/`. REMUS extracts selectable PDF text into `data/extracted_pdf/`, includes it in `data/train.txt` during `/train`, and adds it to local retrieval. Scanned/image-only PDFs are not OCR-processed yet. Run tests with `python -m pytest`.
 
 
 ## Approved conversation learning
@@ -37,6 +37,7 @@ REMUS cannot access ChatGPT's private model weights, hidden reasoning, or your a
 - `/teach` asks you for a sample question and the ideal answer. Only this explicitly approved example is saved.
 - `/train` rebuilds the small model and tokenizer using local text plus approved examples. You must confirm before the existing tiny checkpoint is replaced.
 - Normal conversations are not automatically recorded. This avoids silently collecting private information or training on incorrect model outputs.
+- PDF learning uses selectable text extracted locally with `pypdf`; scanned PDFs without an embedded text layer need OCR and are currently skipped with a clear message.
 
 This is a simple from-scratch next-token training loop, not instant learning or a ChatGPT connection. Re-training starts a new tiny model from random initialization; it is not incremental fine-tuning yet, and the tiny demo can still produce poor answers. Keep a backup of any checkpoint you want to preserve. The 3B config remains a research target, not a laptop training option.
 
