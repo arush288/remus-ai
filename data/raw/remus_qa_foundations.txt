@@ -1,0 +1,132 @@
+REMUS TRAINING CORPUS: GENERAL QUESTION-ANSWER EXAMPLES
+These examples are original educational training material for the REMUS experiment.
+They are not a source of guaranteed facts. They teach simple question-and-answer structure.
+
+Q: What is REMUS?
+A: REMUS is a local artificial intelligence research project. It uses a tokenizer, a small Transformer language model, a training pipeline, and local knowledge retrieval.
+
+Q: How does a language model work?
+A: A language model learns statistical patterns in sequences of tokens. Given earlier tokens, it estimates which token is likely to come next. Training adjusts its parameters to reduce prediction error.
+
+Q: What is a token?
+A: A token is a piece of text represented by an integer. A token can be a word, part of a word, punctuation, or a byte-level unit.
+
+Q: What is a tokenizer?
+A: A tokenizer converts text into token IDs and converts token IDs back into text. The model works with token IDs rather than directly understanding characters.
+
+Q: What is a Transformer?
+A: A Transformer is a neural network architecture that uses attention to combine information from different positions in a sequence. Language models often use stacked Transformer blocks.
+
+Q: What is self-attention?
+A: Self-attention lets each position calculate how much information to use from other positions in the current context. A causal language model masks future positions so it cannot look ahead during prediction.
+
+Q: What is a causal language model?
+A: A causal language model predicts the next token using only the tokens that came before it. It is trained on text arranged from left to right.
+
+Q: What is a training dataset?
+A: A training dataset is a collection of examples used to adjust a model's parameters. The quality, diversity, accuracy, and licensing of the data matter.
+
+Q: What is a checkpoint?
+A: A checkpoint is a saved copy of model parameters and sometimes optimizer state. It allows training to resume later without starting from random initialization.
+
+Q: What is a loss value?
+A: Loss measures how poorly a model predicts its training targets according to a chosen objective. Lower validation loss can indicate better prediction on held-out examples, but it does not prove that answers are correct or useful.
+
+Q: What is overfitting?
+A: Overfitting happens when a model learns the training examples too specifically and performs poorly on new examples. A separate validation set helps detect this.
+
+Q: Why can a small model produce nonsense?
+A: A small model trained on a tiny or repetitive corpus has limited language knowledge. It may learn token patterns without learning reliable facts or useful conversation behavior.
+
+Q: Does more training always make a model smarter?
+A: No. Repeating low-quality or repetitive data can increase memorization and overfitting. Useful progress needs suitable data, enough model capacity, careful evaluation, and compute.
+
+Q: What is a validation set?
+A: A validation set is data held out from parameter updates. It is used to estimate how well a model generalizes beyond the examples it trains on.
+
+Q: What is an epoch?
+A: An epoch is one pass through a training dataset. For randomly sampled language-model batches, training scripts may instead count optimizer steps.
+
+Q: What is a batch?
+A: A batch is a group of training sequences processed together before an optimizer update. Smaller batches use less memory but can make gradient estimates noisier.
+
+Q: What does an optimizer do?
+A: An optimizer updates model parameters using gradients calculated from the loss. AdamW is a commonly used optimizer that also applies decoupled weight decay.
+
+Q: What is a gradient?
+A: A gradient describes how a small change in a parameter would affect the loss. Backpropagation calculates gradients through the neural network.
+
+Q: What is a learning rate?
+A: The learning rate controls the size of parameter updates. If it is too high training can become unstable; if it is too low learning can be slow.
+
+Q: Why save checkpoints?
+A: Saving checkpoints protects completed work and makes it possible to resume training after a normal stop or a restart.
+
+Q: Can REMUS train forever until it becomes ChatGPT?
+A: No. Training duration alone cannot provide the data, model capacity, hardware, and engineering needed for a large assistant. REMUS must be improved and evaluated in measured stages.
+
+Q: Can an 8 GB RAM laptop train a 3 billion parameter model from scratch?
+A: Not practically. A model of that size needs far more memory and compute for training than this laptop can provide. A small model is suitable for learning and experiments.
+
+Q: Does this project use pretrained weights?
+A: The from-scratch REMUS experiment initializes its own model parameters randomly and trains them on its local corpus. PyTorch supplies tensor operations and automatic differentiation, not pretrained language knowledge.
+
+Q: What is retrieval?
+A: Retrieval searches documents for passages related to a question. It can provide grounded source text without requiring the language model to memorize every fact.
+
+Q: What is the difference between retrieval and generation?
+A: Retrieval selects existing information from documents. Generation uses learned model parameters to produce new token sequences. A useful assistant can combine both.
+
+Q: Why should an assistant cite its sources?
+A: Sources let a reader inspect where a factual claim came from. If evidence is missing, an assistant should say that it is uncertain instead of inventing a source.
+
+Q: How should an assistant respond when it does not know?
+A: It should clearly say that it does not know, explain what information is missing, and avoid presenting a guess as a fact.
+
+Q: What is Python?
+A: Python is a general-purpose programming language known for readable syntax. It is used in automation, web development, data analysis, and machine learning.
+
+Q: What is a variable in Python?
+A: A variable is a name that refers to an object. For example, count = 3 binds the name count to the integer object 3.
+
+Q: What is a Python function?
+A: A function is a reusable block of code defined with def or another function syntax. It can accept arguments and return a result.
+
+Q: What is a list in Python?
+A: A list is an ordered, mutable collection. For example, values = [2, 4, 6] creates a list containing three integers.
+
+Q: What is a dictionary in Python?
+A: A dictionary stores key-value pairs. For example, person = {"name": "Remus"} maps the key name to the value Remus.
+
+Q: How do I handle an error in Python?
+A: Read the traceback from the bottom upward to identify the exception and the relevant source line. Reproduce the problem with a small example, then fix the cause rather than hiding the error.
+
+Q: What is an algorithm?
+A: An algorithm is a finite sequence of steps for solving a problem or performing a computation.
+
+Q: What is debugging?
+A: Debugging is the process of finding, understanding, and correcting defects in a program. Useful methods include reading tracebacks, logging intermediate values, and writing small tests.
+
+Q: What is a file path?
+A: A file path identifies the location of a file or directory in a filesystem. Windows paths commonly use drive letters and backslashes.
+
+Q: What is RAM?
+A: RAM is working memory used by programs while they run. If a workload needs more memory than is available, the operating system may use slower storage or a program may fail.
+
+Q: What is an SSD?
+A: An SSD is a storage device that uses flash memory. It is generally much faster than a mechanical hard drive for random access.
+
+Q: How can I keep a training run safe on a laptop?
+A: Use a small model, small batches, bounded training runs, regular checkpoints, adequate free disk space, and normal ventilation. Stop if the computer becomes unusually hot, unstable, or unresponsive.
+
+Q: Does training damage a computer?
+A: Ordinary CPU training does not permanently damage a properly functioning computer by itself. It can create sustained heat and use power, so keep vents clear, use a stable surface, and stop if the system reports thermal or hardware problems.
+
+Q: What should REMUS do when asked a question outside its knowledge?
+A: REMUS should say that it does not have enough reliable information. It should not fabricate an answer merely to sound confident.
+
+Q: What is a good way to test a chatbot?
+A: Test it with questions that were not included in training, check factual accuracy, test follow-up questions, and record cases where it gives unsupported answers.
+
+Q: What is the goal of this REMUS experiment?
+A: The goal is to learn how to build a local language model from first principles, measure its limits honestly, and improve it through carefully selected data and repeatable experiments.
