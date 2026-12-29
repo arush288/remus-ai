@@ -1,35 +1,62 @@
-"""Dependency-free retrieval over user-provided local knowledge files."""
+"""Dependency-free retrieval over approved local training and knowledge text."""
 from pathlib import Path
 import re, json
+
 ROOT = Path(__file__).resolve().parents[1]
-KNOWLEDGE_DIR = ROOT / "data" / "knowledge"
+KNOWLEDGE_DIRS = (ROOT / "data" / "knowledge", ROOT / "data" / "raw")
 INDEX_PATH = ROOT / "artifacts" / "knowledge_index.jsonl"
-def tokens(text): return re.findall(r"[a-z0-9_]+", text.lower())
+
+def tokens(text):
+    return re.findall(r"[a-z0-9_]+", text.lower())
+
 def rebuild_index():
-    KNOWLEDGE_DIR.mkdir(parents=True, exist_ok=True); INDEX_PATH.parent.mkdir(parents=True, exist_ok=True)
     rows = []
-    for path in sorted(KNOWLEDGE_DIR.rglob("*")):
-        if not path.is_file() or path.suffix.lower() not in {".txt", ".md"}: continue
-        try: raw = path.read_text(encoding="utf-8")
-        except (UnicodeError, OSError): continue
-        for paragraph in re.split(r"\n\s*\n", raw):
-            words = paragraph.strip().split()
-            for start in range(0, len(words), 180):
-                chunk = " ".join(words[start:start+220]).strip()
-                if len(chunk) >= 80: rows.append({"source": str(path.relative_to(ROOT)), "text": chunk})
+    seen = set()
+    for directory in KNOWLEDGE_DIRS:
+        directory.mkdir(parents=True, exist_ok=True)
+        for path in sorted(directory.rglob("*")):
+            if not path.is_file() or path.suffix.lower() not in {".txt", ".md"}:
+                continue
+            try:
+                raw = path.read_text(encoding="utf-8")
+            except (UnicodeError, OSError):
+                continue
+            words = raw.split()
+            # Overlapping windows preserve useful context without making huge prompts.
+            for start in range(0, len(words), 120):
+                chunk = " ".join(words[start:start + 160]).strip()
+                if len(chunk) < 60:
+                    continue
+                key = re.sub(r"\s+", " ", chunk).lower()
+                if key in seen:
+                    continue
+                seen.add(key)
+                rows.append({"source": str(path.relative_to(ROOT)), "text": chunk})
+    INDEX_PATH.parent.mkdir(parents=True, exist_ok=True)
     with INDEX_PATH.open("w", encoding="utf-8") as f:
-        for row in rows: f.write(json.dumps(row, ensure_ascii=False) + "\n")
+        for row in rows:
+            f.write(json.dumps(row, ensure_ascii=False) + "\n")
     return len(rows)
+
 def search_knowledge(query, limit=3):
-    if not INDEX_PATH.exists(): return []
-    terms = set(tokens(query)); scored = []
-    if not terms: return []
+    if not INDEX_PATH.exists():
+        return []
+    terms = set(tokens(query))
+    stop = {"what", "why", "how", "can", "could", "would", "the", "and", "for", "you", "are", "is", "a", "an", "to", "of", "in", "on", "me", "tell", "explain"}
+    terms -= stop
+    if not terms:
+        return []
+    scored = []
     with INDEX_PATH.open(encoding="utf-8") as f:
         for line in f:
-            try: row = json.loads(line)
-            except json.JSONDecodeError: continue
+            try:
+                row = json.loads(line)
+            except json.JSONDecodeError:
+                continue
             words = tokens(row.get("text", ""))
-            score = sum(min(words.count(t), 3) for t in terms) / max(1, len(words) ** 0.5)
-            if score: scored.append((score, row))
-    scored.sort(key=lambda x: x[0], reverse=True)
-    return [row for _, row in scored[:limit]]
+            counts = {term: words.count(term) for term in terms}
+            score = sum(min(count, 3) for count in counts.values()) / max(1, len(terms))
+            if score:
+                scored.append((score, row))
+    scored.sort(key=lambda item: item[0], reverse=True)
+    return [row for score, row in scored[:limit] if score >= 0.25]
