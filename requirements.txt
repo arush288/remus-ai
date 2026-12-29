@@ -1,4 +1,4 @@
 # REMUS CPU runtime for Windows / CPython 3.14
-# PyTorch 2.14.0 publishes a CPython 3.14 Windows x64 wheel.
 torch==2.14.0
 PyYAML>=6.0
+pypdf>=5.0
