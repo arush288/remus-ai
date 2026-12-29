@@ -11,7 +11,6 @@ SETTINGS = ROOT / "settings.json"
 
 
 def fast_download_enabled():
-    """Fast mode can be switched off in settings.json."""
     import json
     if not SETTINGS.exists():
         return True
@@ -23,14 +22,9 @@ def fast_download_enabled():
 
 
 def run(args):
-    # Make the repository package importable even when a file inside scripts/
-    # is executed directly (Python otherwise puts scripts/ first on sys.path).
     env = os.environ.copy()
     existing = env.get("PYTHONPATH")
     env["PYTHONPATH"] = str(ROOT) + (os.pathsep + existing if existing else "")
-    # Execute project scripts through a bootstrap that explicitly adds the
-    # repository root to sys.path before the target script imports remus.
-    # This also works on Windows when a downloaded ZIP is launched directly.
     if args and args[0].endswith(".py") and not args[0].startswith("-"):
         script = (ROOT / args[0]).resolve()
         bootstrap = (
@@ -48,24 +42,19 @@ def main():
     if not PY.exists():
         raise SystemExit("Run REMUS using RUN_REMUS.bat from the project folder.")
 
-    # Check the actual environment every launch. Do not upgrade pip or reinstall
-    # packages that are already present.
-    check = subprocess.run(
+    core_check = subprocess.run(
         [str(PY), "-c", "import torch, yaml"],
-        cwd=ROOT,
-        stdout=subprocess.DEVNULL,
-        stderr=subprocess.DEVNULL,
+        cwd=ROOT, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
     )
-    if check.returncode != 0:
+    if core_check.returncode != 0:
         WHEELHOUSE.mkdir(parents=True, exist_ok=True)
         wheels = list(WHEELHOUSE.glob("*.whl"))
         if not wheels:
             print("\n[REMUS] Preparing its local package cache (first run only).")
-            print("[REMUS] PyTorch is about 124 MB; it will be kept in .packages/wheels.")
-            # pip downloads the large wheel with streaming enabled. Fast mode uses
-            # a longer connection timeout, fewer retries, and visible progress.
-            # Actual throughput still depends on the network and PyPI mirror.
-            download_args = ["-m", "pip", "--disable-pip-version-check", "download", "--only-binary=:all:", "--dest", str(WHEELHOUSE), "--progress-bar", "on"]
+            print("[REMUS] PyTorch is a large download; it will be kept in .packages/wheels.")
+            download_args = ["-m", "pip", "--disable-pip-version-check", "download",
+                             "--only-binary=:all:", "--dest", str(WHEELHOUSE),
+                             "--progress-bar", "on"]
             if fast_download_enabled():
                 print("[REMUS] Fast download mode: ON")
                 download_args += ["--timeout", "45", "--retries", "2"]
@@ -75,10 +64,17 @@ def main():
             run(download_args + ["-r", "requirements.txt"])
         else:
             print("\n[REMUS] Reusing the downloaded package cache.")
-        print("[REMUS] Installing from the local cache; no second download is needed.")
-        run(["-m", "pip", "install", "--no-index", "--find-links", str(WHEELHOUSE), "-r", "requirements.txt"])
-    else:
-        print("[REMUS] Runtime dependencies already installed; skipping downloads.")
+        print("[REMUS] Installing core runtime from the local cache.")
+        run(["-m", "pip", "install", "--no-index", "--find-links",
+             str(WHEELHOUSE), "torch==2.14.0", "PyYAML>=6.0"])
+
+    pdf_check = subprocess.run(
+        [str(PY), "-c", "import pypdf"],
+        cwd=ROOT, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+    )
+    if pdf_check.returncode != 0:
+        print("[REMUS] Installing the small PDF text reader (pypdf)...")
+        run(["-m", "pip", "install", "pypdf>=5.0"])
 
     checkpoint = ROOT / "checkpoints" / "latest.pt"
     tokenizer = ROOT / "artifacts" / "tokenizer.json"
@@ -89,11 +85,9 @@ def main():
         print("[REMUS] This is a learning demo, not a capable general assistant.")
         run(["scripts/prepare_data.py"])
         if not corpus.exists() or corpus.stat().st_size < 500:
-            raise SystemExit("Training text is missing. Add UTF-8 .txt files in data/raw/.")
-        run([
-            "scripts/train_tokenizer.py", "--input", "data/train.txt",
-            "--output", "artifacts/tokenizer.json", "--vocab-size", "600"
-        ])
+            raise SystemExit("Training text is missing. Add UTF-8 .txt or text-based .pdf files in data/raw/.")
+        run(["scripts/train_tokenizer.py", "--input", "data/train.txt",
+             "--output", "artifacts/tokenizer.json", "--vocab-size", "600"])
         run(["scripts/train.py", "--config", "configs/tiny.yaml", "--data", "data/train.txt"])
 
     print("\n[REMUS] Starting local text generation. Type /exit to close.")
