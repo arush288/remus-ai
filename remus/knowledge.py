@@ -38,6 +38,47 @@ def rebuild_index():
             f.write(json.dumps(row, ensure_ascii=False) + "\n")
     return len(rows)
 
+def search_qa(query, limit=1):
+    """Return concise answers from explicit Q:/A: training examples."""
+    query_terms = set(tokens(query))
+    stop = {"what", "why", "how", "can", "could", "would", "the", "and", "for", "you", "are", "is", "a", "an", "to", "of", "in", "on", "me", "tell", "explain"}
+    query_terms -= stop
+    if not query_terms:
+        return []
+    matches = []
+    for directory in KNOWLEDGE_DIRS:
+        if not directory.exists():
+            continue
+        for path in directory.rglob("*.txt"):
+            try:
+                lines = path.read_text(encoding="utf-8").splitlines()
+            except (OSError, UnicodeError):
+                continue
+            question = None
+            for line in lines:
+                stripped = line.strip()
+                if stripped.startswith("Q:"):
+                    question = stripped[2:].strip()
+                elif stripped.startswith("A:") and question:
+                    answer = stripped[2:].strip()
+                    q_terms = set(tokens(question)) - stop
+                    overlap = len(query_terms & q_terms)
+                    # Score by coverage of the user's meaningful terms and the stored question.
+                    score = overlap / max(1, len(query_terms | q_terms))
+                    coverage = overlap / max(1, len(query_terms))
+                    if overlap and (score >= 0.20 or coverage >= 0.60):
+                        matches.append((coverage + score, answer, question, str(path.relative_to(ROOT))))
+                    question = None
+    matches.sort(key=lambda item: item[0], reverse=True)
+    if not matches:
+        return []
+    best = matches[0]
+    # Avoid confidently returning an unrelated answer for a weak lexical match.
+    if best[0] < 0.65:
+        return []
+    return [{"answer": best[1], "question": best[2], "source": best[3]}]
+
+
 def search_knowledge(query, limit=3):
     if not INDEX_PATH.exists():
         return []
