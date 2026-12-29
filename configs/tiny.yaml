@@ -1,20 +1,22 @@
 seed: 42
 device: cpu
 safe_cpu: true
+cpu_threads: 2
 data:
-  block_size: 64
+  block_size: 48
   batch_size: 1
   train_split: 0.9
+  max_chars: 180000
 model:
   n_layer: 2
   n_head: 2
-  n_embd: 64
+  n_embd: 48
   dropout: 0.1
 training:
-  # Small bounded runs; run /train again to continue from the saved checkpoint.
+  # Keep runs short and reduce validation pauses on low-memory CPUs.
   max_steps: 400
-  eval_interval: 50
-  eval_batches: 2
+  eval_interval: 100
+  eval_batches: 1
   learning_rate: 0.0002
   min_learning_rate: 0.00002
   warmup_steps: 40
