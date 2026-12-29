@@ -11,7 +11,7 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
 from remus.inference.generate import load, generate
-from remus.knowledge import search_knowledge, rebuild_index, INDEX_PATH
+from remus.knowledge import search_knowledge, search_qa, rebuild_index, INDEX_PATH
 
 RESET = "\033[0m"
 CYAN = "\033[96m"
