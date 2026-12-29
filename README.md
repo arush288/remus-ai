@@ -13,8 +13,8 @@ Python 3.14 x64 is supported by the pinned PyTorch runtime. Python must be avail
 ## Important hardware and training facts
 
 - The included tiny model is only a software demonstration. Its first-run training does not create a capable general assistant.
-- The `configs/3b.yaml` file describes an approximately 3B-parameter architecture target. It is a specification, **not trained weights**. Do not run it on an 8 GB RAM laptop.
-- A 3B model cannot realistically be trained on a Ryzen 5 / Vega 8 / 8 GB RAM laptop. Training at that scale needs high-memory accelerators, substantial storage, and a large legally sourced dataset.
+- The `configs/1b.yaml` file describes an approximately 1B-parameter architecture target; `configs/3b.yaml` describes the older 3B target. Both are specifications, **not trained weights**. The trainer deliberately refuses research-scale configs on the current laptop to prevent accidental memory exhaustion.
+- A 1B model also cannot realistically be trained from scratch on a Ryzen 5 / Vega 8 / 8 GB RAM laptop. Training at that scale needs high-memory accelerators, substantial storage, and a large legally sourced dataset.
 - REMUS has not been trained to GPT/Claude/Codex capability. The current release does not yet implement general-purpose laptop control.
 
 ## Manual developer commands
