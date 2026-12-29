@@ -138,12 +138,12 @@ while True:
             print(paint(YELLOW, "[skipped] Both fields are required."))
         continue
     if q == "/train":
-        confirm = input("This rebuilds the tiny model and replaces its checkpoint. Type TRAIN to confirm: ")
+        confirm = input("This runs 400 small CPU steps, resumes existing weights, and saves checkpoints. Type TRAIN to confirm: ")
         if confirm != "TRAIN":
             print(paint(YELLOW, "[cancelled] Existing checkpoint kept."))
             continue
         run_script("scripts/prepare_data.py")
-        run_script("scripts/train_tokenizer.py", "--input", "data/train.txt", "--output", "artifacts/tokenizer.json", "--vocab-size", "600")
+        # Keep the existing tokenizer so checkpoint vocabulary dimensions remain compatible.
         run_script("scripts/train.py", "--config", "configs/tiny.yaml", "--data", "data/train.txt")
         model, tok, dev = load(a.checkpoint, a.tokenizer)
         print(paint(GREEN, "[done] New local checkpoint loaded."))
