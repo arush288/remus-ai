@@ -11,7 +11,7 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
 from remus.inference.generate import load, generate
-from remus.knowledge import search_knowledge, rebuild_index, INDEX_PATH
+from remus.knowledge import search_knowledge, search_qa, rebuild_index, INDEX_PATH
 
 RESET = "\033[0m"
 CYAN = "\033[96m"
@@ -167,14 +167,25 @@ while True:
     if lowered in {"what can you do", "what can u do", "help me"}:
         print(paint(PURPLE + BOLD, "REMUS > ") + "I can search local text files, save approved examples with /teach, rebuild my index with /index, and show experimental model text with /generate. I cannot reliably answer every general question yet.\n")
         continue
-    notes = search_knowledge(q, limit=2)
-    if notes:
-        print(paint(PURPLE + BOLD, "REMUS LOCAL KNOWLEDGE >"))
-        for note in notes:
+    # Prefer curated question/answer examples over arbitrary document chunks.
+    qa = search_qa(q, limit=1)
+    if qa:
+        item = qa[0]
+        print(paint(PURPLE + BOLD, "REMUS > ") + item["answer"])
+        print(paint(DIM, "Source: " + item["source"] + "\n"))
+        continue
+
+    # Broad one-word prompts are not meaningful document searches.
+    query_terms = [word for word in q.lower().split() if any(ch.isalpha() for ch in word) and len(word) > 2]
+    if len(query_terms) >= 2:
+        notes = search_knowledge(q, limit=1)
+        if notes:
+            note = notes[0]
+            print(paint(PURPLE + BOLD, "REMUS LOCAL KNOWLEDGE >"))
             print(paint(DIM, "[" + note["source"] + "]"))
             print(note["text"] + "\n")
-        print(paint(DIM, "Retrieved text is grounded in your local files, not a newly generated answer. Use /generate to inspect raw neural output.\n"))
-        continue
+            print(paint(DIM, "Retrieved source passage, not a generated answer. Ask a more specific question for a closer match.\n"))
+            continue
     print(paint(YELLOW, "REMUS > I don't have a reliable local note for that yet. Use /teach to add an approved example, then /index. The tiny neural model is experimental; /generate shows its raw output.\n"))
     continue
 
