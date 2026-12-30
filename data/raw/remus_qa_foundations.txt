@@ -130,3 +130,6 @@ A: Test it with questions that were not included in training, check factual accu
 
 Q: What is the goal of this REMUS experiment?
 A: The goal is to learn how to build a local language model from first principles, measure its limits honestly, and improve it through carefully selected data and repeatable experiments.
+
+Q: What is a Transformer language model?
+A: A Transformer language model is a neural network that predicts the next token in a sequence. It uses self-attention to combine information from earlier tokens. In a causal language model, a mask prevents the model from using future tokens while making each prediction.
